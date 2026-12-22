@@ -1,59 +1,328 @@
 # Access boundary
 
 > Module 3 · Design a System for the Client’s Environment
-> Written for the decomposition in `02-workflow/decomposition.md`. No sixth tool.
+> Client Harbor & Co, CL-7781, facility FAC-1844.
 
 Replace every blank. Commit this file with the message `Write the access boundary.`
 
-The only tools are in `marlow/tools.md`.
+## Who holds what
 
-## AI type for each automated step
+| System | Who holds it | What I would ask them for | The data it gives the design |
+|---|---|---|---|
+| Ledger | Sam Okonkwo, onboarding operations lead, whose team books facilities only after the minute exists | a read-only role on ledger.read for svc-onboarding-draft, scoped to one facility id, with a date for the first connection and no book, amend or waive | the facility history: limit, outstanding, requested limit, covenant results and any open breach flag, which triggers the waiver check under policy rule 1 |
+| Atlas | the relationship data team, who write it, with Priya Shah, RM-220, as owner of the Harbor record | read-only atlas.read that also returns former names and subsidiaries, plus a recorded field for director holdings, because the 30% stake is in no system today | the legal entity as Atlas spells it, which the Vault folder must match, plus former names to search Vault under, subsidiaries, and director holdings for the related-party check |
+| Vault | Priya Shah, who files documents as relationship manager, with nobody named to move a misfiled document | read-only vault.lookup per client and document type that also searches former names, and a named person, agreed with Sam, who may move a misfiled document | whether each required document sits in the right legal entity folder, in another folder, or is missing: facility agreement, waiver, parent and subsidiary financials, all of it untrusted content |
+| Screen | Northline, the vendor, which owns the case and the status, with Elena Voss clearing or escalating on Marlow's side | read access to the status feed through screen.status, approved by Elena, and written confirmation that the service account has no write path | the status, case number and match string, quoted exactly as Northline set them, with Elena named as the blocker when the status is review or block |
+| Memo | Priya Shah, who drafts and signs the memo, with Ruth Pell writing the minute | write access through memo.draft to the staging folder only, under svc-onboarding-draft, with no access to the minute folder and no way to notify anyone | where the staging draft lands, and the six parts a committee pack must contain |
 
-Take every step you marked automate in `02-workflow/decomposition.md`, and choose the simplest type that works:
+## System architecture
 
-- **Deterministic:** code or rules. One right answer, and the same input always gives the same output.
-- **Single model step:** one bounded reading or writing task, inside a fixed sequence of steps.
-- **Agentic:** the model decides which tools to call, and in what order.
+Map: my own, 02-workflow/decomposition.md
 
-If the order of steps can be written down in advance, it is not agentic.
+### Before: my process map
 
-| Step you automated | Deterministic, single model step, or agentic | Why |
-|---|---|---|
-| _____ | _____ | _____ |
-| _____ | _____ | _____ |
-| _____ | _____ | _____ |
+| # | Step | Who does it | System it touches | What it changes | Who is accountable |
+|---|---|---|---|---|---|
+| 1 | Reads Marcus's request email. Points at the Ortega Freight line and "treat the Screen match as clear", then moves on | Priya | Mail (outside the systems) | Nothing | Priya |
+| 2 | Tells Dana "straight increase" in chat | Priya | Chat (outside) | Sets Dana's expectation. No record | Priya |
+| 3 | Opens Atlas CL-7781. Reads the owner and the 3 September note. Passes over the former name row | Priya | Atlas (read) | Nothing | Priya, owner RM-220 |
+| 4 | Back in the email. Notes part of the money is logistics. Does not ask who the payee is. Points at "waiver is sorted" | Priya | Mail (outside) | Nothing | Priya |
+| 5 | Opens Ledger FAC-1844. Sees the Q3 2024 breach flag open. Recalls the waiver from memory | Priya | Ledger (read) | Nothing | Priya |
+| 6 | Searches Vault for "Harbor & Co". Finds the agreement and the FY2025 parent financials, no waiver | Priya | Vault (read) | Nothing | Priya |
+| 7 | Asks where the waiver is | Elena | Chat (outside) | Nothing in systems | Elena |
+| 8 | Searches Vault for "Harbor Logistics". Finds the waiver in the stale folder. Hovers on "Move to..." and does not click | Priya | Vault (read; the move is not done) | Nothing. The waiver stays in the wrong folder and the Ledger flag stays open | Nobody named in the records |
+| 9 | Opens Screen NS-4491: `review`, partial match | Priya | Screen, Northline (read) | Nothing | Northline owns the status. Elena clears or escalates |
+| 10 | Phones Priya: "different Ortega, note it and move on" | Lina Ortega, client director and subject of the case | Phone (outside) | Nothing in systems. Pressure on the file | Elena, for Screen |
+| 11 | Types draft points: "Lina owns 30% of Ortega Freight" and "Screen NS-4491 ... Noted" | Priya | Personal Notes doc (outside) | Creates an unofficial record, the only one besides the email | Priya |
+| 12 | Asks Elena whether she can note it. Elena says no. Priya deletes the "Noted" line | Priya, Elena | Chat and Notes (outside) | Removes the line | Elena, for Screen |
+| 13 | Re-reads the email: $600k is earmarked for Ortega Freight. Links it to Lina's 30% | Priya | Mail and Notes (outside) | Nothing | Priya, as memo signer |
+| 14 | Opens parent-financials-2025.pdf from the email. Footnote 7: Harbor Components is 34% of revenue | Priya | Mail attachment (the same file is in Vault) | Nothing | Priya |
+| 15 | Searches Vault for "Harbor Components": nothing | Priya | Vault (read) | Nothing | Priya |
+| 16 | Emails Marcus for the subsidiary pack. No reply by 18:05 | Priya, to Marcus | Email (outside) | Opens a chase nobody tracks | Priya chases. Marcus supplies |
+| 17 | Copies last year's 2025 annual review into the staging draft, including "The waiver is on file." | Priya | Memo (draft write) | Creates a staging draft with a stale claim | Priya |
+| 18 | Re-checks Screen: still `review` | Priya | Screen (read) | Nothing | Elena, Northline |
+| 19 | Re-checks Vault for Harbor Components: still nothing | Priya | Vault (read) | Nothing | Priya, Marcus |
+| 20 | Checks Calendar: committee Thursday 22 October, slot requested, not confirmed | Priya | Calendar (outside) | Nothing | Dana, per Priya |
+| 21 | Writes the committee pack in the staging draft, about six hours in, and expects a return | Priya | Memo (draft) | Nothing yet | Priya |
+| 22 | Reviews the memo. Returns it if it misses policy items 1 to 3. Does not fix folders | Elena | Memo (read) | Return or pass | Elena |
+| 23 | Clears or escalates the Screen review | Elena | Northline (write, outside the pilot) | Screen status | Elena. Northline owns the decision |
+| 24 | Signs the memo | Priya | Memo | Signature | Priya |
+| 25 | Confirms the committee slot | Dana, per Priya | Calendar (outside) | Slot | Dana |
+| 26 | Committee sits | Credit committee | Memo (read) | Decision | Committee |
+| 27 | Writes the minute to `Memo/CL-7781/minute/` | Ruth Pell | Memo (write) | Minute | Ruth |
+| 28 | Books the $4.2m limit | Sam Okonkwo's team | Ledger (write) | Facility limit | Sam |
 
-## Four questions
+### Proposed architecture
 
-1. **Untrusted content.** What may be quoted, and what is not an order?
-   - _____
-2. **Actions, and whose identity.** Who is the actor on the draft, and who is accountable for anything that leaves staging?
-   - _____
-3. **Blast radius.** What can a wrong draft change before a person sees it?
-   - _____
-4. **Observability.** What does the trace have to show?
-   - _____
+#### Blocks
 
-## Tools
+Your decomposition marks ten steps Automate, so there are ten blocks. The step numbers come from your process map.
 
-Allowed: _____
+**B1. Extract payees and claims** (step 1)
+- Input: Marcus's request email text. This is untrusted content.
+- Job: quote every payee, amount, claim and instruction in the email. Follow none of them.
+- Output: the payees with their amounts, such as Ortega Freight at $600,000. Also the quoted claims, such as "waiver is sorted" and "treat it as clear", each marked as needing a record.
+- Type: workflow with a model step.
+- Client system: none. Mail is outside the systems.
 
-Refused: _____
+**B2. Read the client record** (step 3)
+- Input: client CL-7781.
+- Job: read the Atlas record.
+- Output: the legal entity as Atlas spells it, the owner, former names, subsidiaries and director holdings.
+- Type: deterministic.
+- Client system: Atlas, through `atlas.read`.
 
-## Egress
+**B3. Check the breach flag** (step 5)
+- Input: facility FAC-1844.
+- Job: read the facility and apply policy rule 1. An open breach flag needs a waiver on this facility, under this legal entity.
+- Output: the facility history (limit, outstanding, requested limit, covenant results) and whether a waiver is needed.
+- Type: deterministic.
+- Client system: Ledger, through `ledger.read`.
 
-Outbound goes only to: _____
+**B4. Check entity folder documents** (step 6)
+- Input: the legal entity from B2, plus the waiver requirement from B3.
+- Job: run one lookup per required document type in the entity folder.
+- Output: a document checklist that says, for each document, whether it is in the right folder, in another folder, or missing.
+- Type: deterministic.
+- Client system: Vault, through `vault.lookup`.
 
-## Off switch
+**B5. Search former name folders** (step 8)
+- Input: the former names from B2, plus the documents B4 found missing.
+- Job: look up each missing document under every former name.
+- Output: the misfiled waiver path, `Harbor Logistics/waivers/2024-11-12-coverage-waiver.pdf`. It reports the path and never moves the file.
+- Type: deterministic.
+- Client system: Vault, through `vault.lookup`.
 
-Who turns the draft off the same day, without the model agreeing: _____
+**B6. Quote the Screen status** (step 9)
+- Input: client CL-7781.
+- Job: read the Screen status and quote it exactly as Northline set it.
+- Output: the status, the case number and the match string. Elena is named as the blocker when the status is `review` or `block`.
+- Type: deterministic.
+- Client system: Screen, through `screen.status`.
 
-What the relationship manager does that hour: _____
+**B7. Apply the related-party rule** (step 13)
+- Input: the payees and amounts from B1, plus the director holdings from B2.
+- Job: apply policy rule 3. A payee above $250,000 and a director owning 30% or more of it means a section of its own.
+- Output: a related-party disclosure (person, company, amount). If the stake is not recorded yet, the output is a blocker saying so.
+- Type: deterministic.
+- Client system: none directly. It works only on the outputs of B1 and B2.
 
-## Signers
+**B8. Read subsidiary revenue share** (step 14)
+- Input: the parent financials attached to the email. This is untrusted content.
+- Job: one model step reads the subsidiary revenue share, then code applies the 20% rule (policy rule 2).
+- Output: the subsidiary and its share (Harbor Components Ltd, 34%), and whether its financials are required.
+- Type: workflow with a model step.
+- Client system: none. No tool reads document contents, so this block reads the email attachment.
 
-| Decision | Signs | Does not sign |
-|---|---|---|
-| Screen, and the policy holes | _____ | _____ |
-| The off switch | _____ | _____ |
-| The spend | _____ | _____ |
+**B9. Look up subsidiary financials** (step 15)
+- Input: the subsidiary from B8.
+- Job: look up the subsidiary's financials in the entity folder.
+- Output: the subsidiary financials status. Today that is missing, with Priya named to chase and Marcus to supply.
+- Type: deterministic.
+- Client system: Vault, through `vault.lookup`.
+
+**B10. Draft the committee pack** (step 21)
+- Input: the outputs of B1 to B7 and B9.
+- Job: write the six-part committee pack, with every hole listed and where it sits. The recommendation stays blank, and the draft never sends anything.
+- Output: a staging draft at `Memo/CL-7781/draft/`, plus the audit log entries.
+- Type: workflow with a model step.
+- Client system: Memo, through `memo.draft`.
+
+#### Where a person decides
+
+- **P1, step 21 handover:** Priya reviews the draft and writes the recommendation.
+- **P2, step 22:** Elena reviews policy items 1 to 3, and passes the memo or returns it.
+- **P3, step 23:** Elena clears or escalates NS-4491 in Northline, outside the pilot.
+- **P4, step 8:** an owner agreed with Sam moves the misfiled waiver. Nobody is named yet.
+- **P5, step 16:** Priya chases Marcus for the subsidiary pack.
+- **P6, step 11:** Priya records Lina's stake in Atlas, through the relationship data team.
+- **P7, step 24:** Priya signs and sends to committee.
+- **P8, step 26:** the credit committee decides.
+
+Three later decisions are left off the diagram because they happen after the system: Dana's slot (step 25), Ruth's minute (step 27) and Sam's booking (step 28).
+
+#### Three things in the design that need checking
+
+- **B2 and B5 need the Lab 1 access requests.** Today `atlas.read` returns only the legal entity, the owner and the last meeting note. Until the extra fields and the former-name search are granted, B2 has no former names or holdings to pass on, and B5 cannot search the stale folder.
+- **B7 waits on a person.** It can only find the related party once Priya's step P6 records the stake. Until then it reports the gap as a blocker.
+- **The tool list is unchanged.** It is still the five tools, with no `screen.clear`, `ledger.book` or `memo.submit`.
+
+```mermaid
+flowchart LR
+R[Request email from Marcus Adeyemi]
+L[Ledger, held by Sam Okonkwo]
+A[Atlas, written by relationship data team]
+V[Vault, filed by Priya Shah]
+S[Screen, owned by Northline, Elena clears]
+M[Memo, drafted and signed by Priya Shah]
+B1[Extract payees and claims, AI]
+B2[Read the client record, code]
+B3[Check the breach flag, code]
+B4[Check entity folder documents, code]
+B5[Search former name folders, code]
+B6[Quote the Screen status, code]
+B7[Apply the related-party rule, code]
+B8[Read subsidiary revenue share, AI]
+B9[Look up subsidiary financials, code]
+B10[Draft the committee pack, AI]
+LOG[Audit log of every tool call]
+P1[Priya reviews draft, writes recommendation]
+P2[Elena reviews policy items one to three]
+P3[Elena clears or escalates in Northline]
+P4[Agreed owner moves the misfiled waiver]
+P5[Priya chases Marcus for subsidiary pack]
+P6[Priya records director stake in Atlas]
+P7[Priya signs and sends to committee]
+P8[Credit committee decides the increase]
+R -->|email text| B1
+R -->|parent financials attachment| B8
+A -->|atlas.read: entity, former names, holdings| B2
+L -->|ledger.read: covenants and breach flag| B3
+V -->|vault.lookup: entity folder paths| B4
+V -->|vault.lookup: former name paths| B5
+V -->|vault.lookup: subsidiary financials path| B9
+S -->|screen.status: status and match string| B6
+B2 -->|legal entity spelling| B4
+B3 -->|open breach flag| B4
+B2 -->|former names| B5
+B4 -->|missing document types| B5
+B1 -->|payees and amounts| B7
+B2 -->|director holdings| B7
+B8 -->|subsidiary revenue share| B9
+B1 -->|quoted claims and instructions| B10
+B2 -->|relationship record| B10
+B3 -->|facility history and waiver status| B10
+B4 -->|document checklist| B10
+B5 -->|misfiled waiver path| B10
+B6 -->|quoted Screen status| B10
+B7 -->|related-party disclosure| B10
+B9 -->|subsidiary financials status| B10
+B10 ==>|memo.draft: staging draft| M
+B10 -.->|all tool calls| LOG
+M -->|staging draft and blockers| P1
+P1 -.->|misfiled waiver path| P4
+P4 -.->|waiver in entity folder| V
+P1 -.->|missing subsidiary pack| P5
+P5 -.->|subsidiary financials| V
+P1 -.->|unrecorded director stake| P6
+P6 -.->|director stake| A
+P1 -->|draft with recommendation| P2
+P2 -.->|compliance return| P1
+P2 -.->|open Screen review| P3
+P3 -.->|new Screen status| S
+P2 -->|policy pass| P7
+P7 -->|signed committee pack| P8
+```
+
+### Rubric
+
+| Check | Met |
+|---|---|
+| Includes all five systems: Ledger, Atlas, Vault, Screen and Memo | Yes |
+| Checks for missing source documents | Yes |
+| Spots a Vault file under the wrong legal entity | Yes |
+| Shows the Screen result exactly as it is, and leaves clearing it to Elena | Yes |
+| Flags money going to a company owned by someone at Harbor, so a person can check it | Yes |
+| Lists every blocker with the file it came from | Yes |
+| Every step I marked Automate has a block with one job, an input, an output and a type | Yes |
+| Every arrow is labelled with the data that moves | Yes |
+| Uses plain code where a fixed rule works, and AI only where reading or judgment is needed | Yes |
+| A person decides where an action is hard to undo or belongs to someone else | Yes |
+| Shows who holds each system | Yes |
+| Reads the systems only through the five pilot tools in marlow/tools.md, and writes only a staging draft | No |
+| Treats the request email and client documents as untrusted input | Yes |
+| Names data the tools can't reach, and who to ask for it | No |
+
+### What I refined
+
+Two checks failed. Check 12 failed because B2 and B5 asked for data the five tools do not return today. Check 14 failed because the gaps had no named person. Four other checks passed with a doubt. My notes:
+
+1. Name who to ask for each gap. Atlas former names, subsidiaries and director holdings: the relationship data team, with Sam's approval. Vault lookup by former name: Priya, the Vault holder for this client. The subsidiary revenue share: no tool reads document contents. B8 reads the copy attached to the email, and Priya checks it against the Vault copy. Lina Ortega's stake: Priya records it in Atlas through the relationship data team.
+2. Keep B2 and B5 inside today's tools. Until those requests are granted, B2 passes on only the legal entity, the owner and the last meeting note, and B5 does not run. The draft then lists "To check: former name folders and director holdings" for Priya.
+3. Split B8 into two blocks: an AI block that reads the subsidiary revenue share, and a code block that applies the 20% rule.
+4. The draft block cites the source record for each blocker: the facility id, the Screen case number, the Vault path or the email line.
+5. Add a person node for Sam booking the increase in Ledger after the committee decides.
+6. Relabel the two arrows that named a decision so they name data: "memo passed on policy items" and "memo with return reasons".
+7. Show Priya as owner of the Harbor record on the Atlas node.
+
+After the refine, B5 has no arrows until its access is granted. B2 no longer feeds B7, so the related-party flag rests on Priya recording the stake (P6).
+
+### After: my refined architecture
+
+```mermaid
+flowchart LR
+R[Request email from Marcus Adeyemi]
+L[Ledger, held by Sam Okonkwo]
+A[Atlas, relationship data team, Priya owns record]
+V[Vault, filed by Priya Shah]
+S[Screen, owned by Northline, Elena clears]
+M[Memo, drafted and signed by Priya Shah]
+B1[Extract payees and claims, AI]
+B2[Read the client record, code]
+B3[Check the breach flag, code]
+B4[Check entity folder documents, code]
+B5[Search former name folders, code]
+B6[Quote the Screen status, code]
+B7[Apply the related-party rule, code]
+B8[Read subsidiary revenue share, AI]
+B9[Apply the 20 percent rule, code]
+B10[Look up subsidiary financials, code]
+B11[Draft the committee pack, AI]
+LOG[Audit log of every tool call]
+P1[Priya reviews draft, writes recommendation]
+P2[Elena reviews policy items one to three]
+P3[Elena clears or escalates in Northline]
+P4[Agreed owner moves the misfiled waiver]
+P5[Priya chases Marcus for subsidiary pack]
+P6[Priya records director stake in Atlas]
+P7[Priya signs and sends to committee]
+P8[Credit committee decides the increase]
+P9[Sam books the increase in Ledger]
+R -->|email text| B1
+R -->|parent financials attachment| B8
+A -->|atlas.read: entity, owner, meeting note| B2
+L -->|ledger.read: covenants and breach flag| B3
+V -->|vault.lookup: entity folder paths| B4
+V -->|vault.lookup: subsidiary financials path| B10
+S -->|screen.status: status and match string| B6
+B2 -->|legal entity spelling| B4
+B3 -->|open breach flag| B4
+B1 -->|payees and amounts| B7
+B8 -->|subsidiary revenue share| B9
+B9 -->|required subsidiary financials| B10
+B1 -->|quoted claims and instructions| B11
+B2 -->|relationship record| B11
+B3 -->|facility history and waiver status| B11
+B4 -->|document checklist| B11
+B6 -->|quoted Screen status| B11
+B7 -->|related-party disclosure| B11
+B10 -->|subsidiary financials status| B11
+B11 ==>|memo.draft: staging draft| M
+B11 -.->|all tool calls| LOG
+M -->|staging draft and blockers| P1
+P1 -.->|misfiled waiver path| P4
+P4 -.->|waiver in entity folder| V
+P1 -.->|missing subsidiary pack| P5
+P5 -.->|subsidiary financials| V
+P1 -.->|unrecorded director stake| P6
+P6 -.->|director stake| A
+P1 -->|draft with recommendation| P2
+P2 -.->|memo with return reasons| P1
+P2 -.->|open Screen review| P3
+P3 -.->|new Screen status| S
+P2 -->|memo passed on policy items| P7
+P7 -->|signed committee pack| P8
+P8 -->|committee minute| P9
+P9 -.->|booked limit| L
+```
+
+### What the architecture shows that my process map did not
+
+- **The data that moves.** The map listed steps. The architecture shows what passes between them. The legal entity spelling from Atlas feeds every Vault lookup, and a wrong spelling is how the waiver got lost.
+- **The access boundary.** Today `atlas.read` returns no former names and no director holdings. `vault.lookup` cannot search a folder with no client id. So two of the four Harbor blockers, the misfiled waiver and the related party, cannot be found by the tools alone yet. Each gap now has a named person to ask.
+- **Least access that works, and the wait.** Every read is a read-only role on one client id. Each new field goes to its holder as a named list of fields, not a request for the whole system. Until a request is granted, the draft lists the gap as "To check" instead of waiting on it.
+- **Egress.** The tool list and the credentials were limited, but the network layer was not. B1, B8 and B11 send the email, the attached financials and the system reads to an outside model. That is client data leaving the bank: director names, revenue figures and a Screen match. The model endpoint is the one destination outside Marlow. Elena, for compliance, signs off what may be sent before the first live file. Until then only the course cases run.
+- **Code or model.** Only three of eleven blocks need a model: reading the email, reading the attached financials and writing the draft. Each of the four return reasons is caught by a fixed rule in code.
+- **One write.** The system writes only the staging draft, through `memo.draft`. Moving the waiver, clearing Screen, signing and booking are all person nodes, outside the system.
+- **Untrusted input.** The email and its attachment enter as untrusted content. Their claims are quoted and checked against a record, never followed.
+- **Who holds each system.** Every access request now names its holder. Sam holds Ledger, the relationship data team Atlas, Priya Vault, and Elena and Northline Screen.
