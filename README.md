@@ -6,6 +6,8 @@
 
 A Forward Deployed Engineering final project by **Antje Barth**: one engagement as an engineer from Kestrel, an AI company, on Marlow Commercial Banking's onboarding desk, from fit test to handover. The first live file is Harbor & Co (`CL-7781`, `FAC-1844`). Today in the case is Friday 16 October 2026.
 
+**Final presentation:** [final-presentation.html](final-presentation.html), the whole engagement on one page, one card per module. Download it and open it in a browser.
+
 **Who is who.** Dana Ruiz, head of commercial banking, is the sponsor. Priya Shah, the relationship manager, uses the draft. Elena Voss is the compliance reviewer. Sam Okonkwo, onboarding operations lead, is the named owner after handover, on two conditions. Halden Health is the client I declined. Ledger, Atlas, Vault, Screen and Memo are the bank's five systems for facilities, client records, documents, sanctions checks and committee papers. On shadow, the draft runs beside Priya and nobody acts on it.
 
 ## Executive path
