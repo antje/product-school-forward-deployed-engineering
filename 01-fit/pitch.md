@@ -6,90 +6,77 @@ Marlow, commercial onboarding. Your first meeting with the sponsor.
 
 ## 1. The problem or the use case
 
-Files on the commercial onboarding desk take a median of 11 days, and compliance sends each one back 2.3 times (`marlow/engagement.md`, `marlow/desk-sample.md`). A sample of 30 returned files shows four reasons:
+A facility file takes a median of 11 days, and compliance sends it back 2.3 times on average (`marlow/desk-sample.md`). Thirty returned files show four reasons: a missing document (14), a document under the wrong legal entity (9), an open Screen status (6), and an undisclosed related-party payment (5).
 
-- a missing source document (14 files)
-- a Vault document under the wrong legal entity (9)
-- a Screen status still `review` or `block` when the memo went (6)
-- an undisclosed related-party use of proceeds (5)
-
-The use case is a check that finds those four holes before the file reaches compliance. It writes a staging draft of the committee pack that lists every hole and where it sits, instead of writing over it. It never approves, declines or prices credit, so it is not "AI for credit".
-
-The slice I propose is facility increases, starting with Harbor & Co (`CL-7781`, `FAC-1844`) as file one. Its board meets Friday 23 October 2026.
+The use case is a draft committee pack that shows those holes before compliance does. It never approves or prices credit. The slice is facility increases, which the credit policy covers (`marlow/policy/credit-policy.md`). Harbor & Co, board on 23 October, is the first file I shadow.
 
 ## 2. How the work is done today
 
-A relationship manager builds each file by hand from five systems (`marlow/README.md`). On Harbor that is Priya Shah. Ledger holds facilities and covenants, Atlas the legal entity and owner, and Vault the documents, often in the wrong folder. Screen holds the sanctions status and is run by the vendor Northline. Memo is the paper the committee reads. Elena Voss in compliance reviews the memo and returns it if it breaks policy. After the committee sits, Ruth Pell writes the minute, and only then does Sam Okonkwo's team book the facility (`marlow/cast.md`).
+Priya Shah, the relationship manager, builds each file by hand from five systems. Ledger holds facilities, Atlas the entity, Vault documents, Screen sanctions and Memo the committee paper. Elena Voss in compliance returns a memo that breaks policy. Ruth Pell minutes the committee, then Sam Okonkwo's team books the facility (`marlow/cast.md`).
 
 ## 3. A rough system sketch
 
-A new file in the slice arrives on the desk → The relationship manager opens it and names the client and facility → The system reads Ledger, Atlas, Vault and Screen for that client, read-only, as a service account → The system checks the file for the four return reasons → The system writes a staging draft of the committee pack that lists every hole and where it sits, and sends nothing → **Person decides:** the relationship manager fixes the holes, or chases the owner of each one, and signs the memo → **Person decides:** compliance clears or escalates Screen in Northline and reviews the memo → **Person decides:** the committee sits and the secretary writes the minute → **Person decides:** operations books the facility in Ledger.
+Relationship manager names the client and facility → System reads Ledger, Atlas, Vault and Screen → System checks the four return reasons → System writes a staging draft listing every hole, and submits nothing → **Person decides:** relationship manager fixes each hole and signs → **Person decides:** compliance clears Screen and reviews the memo → **Person decides:** committee sits, secretary writes the minute → **Person decides:** operations books the facility.
 
 ```mermaid
 flowchart TD
-    classDef person fill:#fde7c8,stroke:#b8620b,stroke-width:3px,color:#000
-    classDef system fill:#dbe9f7,stroke:#2f6fad,color:#000
-    classDef source fill:#eeeeee,stroke:#666666,color:#000
+    classDef person fill:#f6d7ae,stroke:#a85a0a,stroke-width:2px,color:#1d2530
+    classDef system fill:#cfe0f2,stroke:#2f6fad,color:#1d2530
+    classDef source fill:#dcdcdc,stroke:#555555,color:#1d2530
+    classDef start fill:#ffffff,stroke:#555555,color:#1d2530
 
-    A["A new file in the slice arrives on the desk"]
-    B["Relationship manager opens the file and names the client and facility"]
+    A["New increase file arrives"]:::start
+    B["Relationship manager names client and facility"]:::start
 
-    L[("Ledger")]:::source
-    AT[("Atlas")]:::source
-    V[("Vault")]:::source
-    S[("Screen")]:::source
-
-    subgraph SYS["System: service account, read-only, sends nothing"]
-        C["Read Ledger, Atlas, Vault and Screen for that client"]:::system
-        D["Check the file for the four return reasons"]:::system
-        R1["Missing source document"]:::system
-        R2["Document filed under the wrong legal entity"]:::system
-        R3["Screen status is not clear"]:::system
-        R4["Related-party use of proceeds"]:::system
-        E["Write a staging draft of the committee pack that lists every hole and where it sits"]:::system
+    subgraph SRC["Read-only sources"]
+        L[("Ledger")]:::source
+        AT[("Atlas")]:::source
+        V[("Vault")]:::source
+        S[("Screen")]:::source
     end
 
-    F["PERSON DECIDES: Relationship manager fixes the holes or chases the owner of each one, then signs the memo"]:::person
-    G["PERSON DECIDES: Compliance clears or escalates Screen in Northline and reviews the memo"]:::person
-    H["PERSON DECIDES: Committee sits and the committee secretary writes the minute"]:::person
-    I["PERSON DECIDES: Operations books the facility in Ledger"]:::person
+    subgraph SYS["System, as a service account"]
+        C["Read the four systems for that client"]:::system
+        D["Check four return reasons: missing document, wrong entity, Screen not clear, related party"]:::system
+        E["Write a staging draft that lists every hole and where it sits"]:::system
+    end
+
+    F["Relationship manager fixes holes, signs"]:::person
+    G["Compliance clears Screen, reviews memo"]:::person
+    H["Committee sits, secretary writes minute"]:::person
+    I["Operations books the facility in Ledger"]:::person
 
     A --> B
-    B -->|"client and facility named"| C
-    L -.->|"read-only"| C
-    AT -.->|"read-only"| C
-    V -.->|"read-only"| C
-    S -.->|"read-only"| C
+    B -->|"client and facility"| C
+    L & AT & V & S -.->|"read-only"| C
     C --> D
-    D --> R1 & R2 & R3 & R4
-    R1 & R2 & R3 & R4 --> E
-    E -->|"draft only, nothing sent"| F
+    D --> E
+    E -->|"staging draft, nothing submitted"| F
     F -->|"memo signed"| G
     G --> H
     H -->|"minute exists"| I
-    I -->|"booking written"| L
+
+    style SRC fill:#f3f3f3,stroke:#888888,color:#1d2530
+    style SYS fill:#eef4fa,stroke:#2f6fad,color:#1d2530
 ```
+
+Orange boxes are where a person decides. Blue boxes are the system.
 
 ## 4. How we will know it works
 
-Dana's two numbers, on the next 15 consecutive files in the slice, with none skipped:
-
-- Median cycle time of 5 days or under, against 11 today. The clock is Sam's definition, written down before file one and kept for all 15.
-- Zero compliance returns for the four reasons, on the checks the pilot is allowed to run.
-
-On each file I also compare the holes the draft listed with the holes Elena finds. A hole Elena finds that the draft missed is a failure, even if the cycle time was fine.
+Dana's two numbers on 15 consecutive files, none skipped: a median of 5 days or under, and zero returns for the four reasons. On every file I also compare the draft's holes with Elena's. A hole she finds that the draft missed is a failure, even on a fast file.
 
 ## 5. What we don't know yet
 
-1. Where Sam's clock starts and stops, and how many days one compliance return adds. Until I know that, I cannot say whether zero returns gets the median from 11 days to 5.
-2. Which of the four checks the pilot is allowed to run, and what a draft may say about a Screen status it cannot change.
-3. How many increases reach the desk each month. The desk does about 40 files a month in total, but I need 15 in a row inside the slice before 18 December.
-4. How Priya builds Harbor today, step by step, and what is wrong with it. Dana does not know. Harbor has seven days to its board.
-5. Why the wrong-entity filing shows up on nine different relationship managers. If the cause is how Vault folders are set up, it is a pattern for the platform team, not a desk habit.
+1. Where an increase spends its 11 days, and which timestamps Sam counts.
+2. Which checks the pilot may run, and what a draft may say about Screen.
+3. How many increases arrive a month, which decides whether 15 in a row finish before 18 December.
+4. Why wrong-entity filings span nine relationship managers. If Vault's folders cause it, it is a platform pattern.
+5. How Priya builds Harbor today, step by step. Its board is seven days away.
 
 ## 6. The ask
 
-- **Dana:** agree the slice in writing, increases with Harbor as file one, and agree the list of checks the pilot may run. A 15-minute check-in each Friday until the 20 November checkpoint.
-- **Sam:** the cycle-time definition, who signs each step on his desk today, last quarter's list of increases, and the names of the two analysts who will run files after handover.
-- **Compliance (Elena):** an hour to walk me through how she spots each of the four return reasons. Access to the 30 returned files in the sample. Agreement on how a draft quotes a Screen status.
-- **Priya:** I shadow her on the Harbor file this week, starting today.
+- **Dana:** agree the slice, the checks the pilot may run, and where the 15 files start. Fifteen minutes each Friday.
+- **Sam:** his cycle-time definition, last quarter's increases, and the two analysts for after handover.
+- **Elena:** an hour on how she spots each return reason, and files I may build from, kept apart from her test files.
+- **Priya:** I shadow her on Harbor this week.

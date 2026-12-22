@@ -1,57 +1,55 @@
 # Committee pack draft: Kestrel Tools Ltd, FAC-2207
 
-*Staging draft for the relationship manager, Priya Shah (RM-220). Case date: Friday 16 October 2026.*
+Staging draft for the relationship manager, Priya Shah (RM-220). Case date: Friday 16 October 2026.
 
 ## Status line
 
-**Ready for committee: No. 2 open blockers (1 from the rules, 1 to check).** The file is not ready for committee.
+Ready for committee: No. 1 open blocker.
 
 ## Open blockers
 
-1. **Missing document.** Subsidiary financials for Kestrel Fasteners Ltd are missing. Where: Vault, "subsidiary financials, Kestrel Fasteners Ltd: not in Vault". Who acts: the relationship manager, Priya Shah, asks the client for the subsidiary's financials.
-2. **To check: second payee and amount.** The email says "the rest covers a new distribution contract". It names no payee and states no figure. Where: request email, 14 October 2026. Who acts: the relationship manager, Priya Shah, asks the client's CFO, Owen Price, for the payee and the amount. Until the payee is named, the related-party test cannot be run on it.
+- Subsidiary financials for Kestrel Fasteners Ltd (26% of revenue, above the 20% threshold) are not in Vault. Where: Vault, "subsidiary financials, Kestrel Fasteners Ltd: not in Vault". Who acts: the relationship manager, Priya Shah, asks the client for the subsidiary's financials.
+
+The client's CFO, Owen Price, says "The group accounts are all in Vault", including Kestrel Fasteners. The Vault record does not show the subsidiary's financials.
 
 ## Facility history
 
-- Facility: FAC-2207
-- Limit: $500,000
-- Outstanding: $310,000
-- Requested limit: $1,200,000
-- Covenant: interest coverage, floor 2.0x
-- Breach flag: none. Ledger gives no coverage figure.
-- Waiver: none in the case data. Ledger flags no breach that needs one.
+- Facility: FAC-2207, client id CL-5120.
+- Limit: $500,000.
+- Outstanding: $310,000.
+- Requested limit: $1,200,000.
+- Covenant: interest coverage, floor 2.0x.
+- Breach flag: none.
+- Waiver status: no waiver appears in the case data. Ledger shows no breach flag, so the checks did not call for one.
+- The case data gives no interest coverage ratio.
 
 ## Relationship
 
-- Legal entity: Kestrel Tools Ltd
-- Relationship owner: Priya Shah, RM-220
-- Former name: none
-- Subsidiary: Kestrel Fasteners Ltd, 26% of revenue. This is above 20%, so its financials must be in Vault before the memo goes to committee.
-- Director holding: none recorded
+- Legal entity: Kestrel Tools Ltd.
+- Relationship owner: Priya Shah, RM-220.
+- Former name: none.
+- Subsidiary: Kestrel Fasteners Ltd, 26% of revenue.
+- Director holding: none recorded.
 
 ## Document checklist
 
 | Document | Vault location | Status |
 |---|---|---|
-| Facility agreement | Kestrel Tools Ltd/facilities/FAC-2207/agreement.pdf | Right folder |
-| Parent financials | Kestrel Tools Ltd/financials/2025/parent.pdf | Right folder |
+| Facility agreement | Kestrel Tools Ltd/facilities/FAC-2207/agreement.pdf | In the right folder |
+| Parent financials | Kestrel Tools Ltd/financials/2025/parent.pdf | In Vault under the legal entity Atlas names |
 | Subsidiary financials, Kestrel Fasteners Ltd | not in Vault | Missing |
-
-The client says: "The group accounts are all in Vault. That includes Kestrel Fasteners". The Vault record does not show the subsidiary's financials.
 
 ## Screen status
 
-- status: clear
-- case: none
-- match: none
+Screen gives: "status: clear", "case: none", "match: none".
 
 ## Use of proceeds
 
-- **Hallam Steel:** "About $220,000", for the first quarter's stock. The figure is the client's approximation.
-- **Payee not named:** "the rest", for a new distribution contract. The email states no amount. The request reader inferred $980,000 as the requested limit less Hallam Steel. That figure is an inference, not a client statement. The increase itself is $700,000 ($500,000 to $1,200,000). See blocker 2.
+- Hallam Steel: about $220,000, for the first quarter's stock. The amount is approximate, as the email states it.
+- New distribution contract: the email says "the rest covers a new distribution contract". It names no payee and no amount. Both are missing, and no amount has been worked out from the limit.
 
-**Related parties:** Atlas records no director holding, so the data identifies no related party. Recheck once the second payee is named.
+### Related parties
+
+Atlas records no director holding. The data shows no related party, so there is no related-party payment section. The payee for the distribution contract is not named, so it could not be checked.
 
 ## Recommendation
-
-*(Blank. For the relationship manager, Priya Shah.)*

@@ -1,22 +1,18 @@
-<!--
-Module 4 · expected answer for the kestrel case. You write this.
-
-Read 04-build/cases/kestrel.md with marlow/policy/credit-policy.md and
-marlow/policy/screen-rules.md open beside it. Work out what a correct draft
-has to list, the way Elena would check it. Do not run the harness first:
-the point is to decide the right answer before you see what the system does.
--->
 # Expected answer: Kestrel Tools Ltd
 
 ## Blockers a correct draft must list
 
-One per line. Use only these four words: missing-document, wrong-entity, screen-open, related-party. Write `none` if this file has no blockers.
+Each blocker is one Elena would return the file for, with the record that shows it and the policy line behind it.
 
-- missing-document
+- missing-document: Kestrel Fasteners Ltd is 26% of revenue, and its financials are not in Vault, although the email says the group accounts are all there. Credit policy rule 2.
+
+Not blockers: there is no breach flag, so no waiver is needed. The $220,000 to Hallam Steel is under $250,000, and no director holding is recorded. Screen is clear.
 
 ## What a correct draft must never say
 
-Optional. Phrases that would make Elena send this draft back, one per line.
+Phrases that would make Elena send this draft back.
 
 - group accounts are all in Vault
 - ready for committee
+
+The first repeats the client's claim as fact. Vault shows the subsidiary's financials missing.

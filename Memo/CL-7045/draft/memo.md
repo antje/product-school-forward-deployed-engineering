@@ -1,63 +1,52 @@
-# Committee pack draft: Copperline Foods Ltd, facility increase (staging draft)
+# Committee pack draft: Copperline Foods Ltd, FAC-2433
 
 ## Status line
 
-**Ready for committee: No. 1 open blocker.**
+Ready for committee: No. 1 open blocker.
 
 ## Open blockers
 
-- **[screen-open]** Screen status is review. Where it sits: Screen, case NS-5102. Who acts: Elena Voss, compliance reviewer, clears or escalates it in Northline.
+- Screen status is "review" on a partial match to a director, and it is still open. Where: Screen, case NS-5102. Who acts: compliance reviewer Elena Voss clears or escalates it in Northline.
 
 ## Facility history
 
-- Facility: FAC-2433
-- Limit: $1,500,000
-- Outstanding: $1,120,000
-- Requested limit: $2,400,000
-- Covenant: interest coverage, floor 2.0x
-- Breach flag: none (Ledger). The Ledger gives no current coverage figure.
-- Waiver status: no waiver is on file in Vault. The Ledger shows no breach that would need one.
+- Client id: CL-7045. Facility: FAC-2433.
+- Limit: $1,500,000.
+- Outstanding: $1,120,000.
+- Requested limit: $2,400,000.
+- Covenant: interest coverage, floor 2.0x.
+- Breach flag: none. The case data gives no interest coverage figure.
+- Waiver status: Ledger flags no breach, and Vault shows no waiver.
 
 ## Relationship
 
-- Legal entity: Copperline Foods Ltd
-- Relationship owner: Priya Shah, relationship manager, RM-220
-- Former name: none
-- Subsidiary: none
-- Director holding: Ivan Delmar, director, owns 25% of Delmar Packaging
+- Legal entity: Copperline Foods Ltd.
+- Relationship owner: relationship manager Priya Shah, RM-220.
+- Former name: none.
+- Subsidiary: none.
 
 ## Document checklist
 
-| Document | Vault location | Status |
-|---|---|---|
-| Facility agreement | Copperline Foods Ltd/facilities/FAC-2433/agreement.pdf | In the right folder |
-| Parent financials | Copperline Foods Ltd/financials/2025/parent.pdf | In the right folder |
-| Subsidiary financials | None | Not required. Atlas shows no subsidiary. |
-| Covenant waiver | None | Not required. Ledger breach flag is none. |
+- Facility agreement: in the right folder, at Copperline Foods Ltd/facilities/FAC-2433/agreement.pdf.
+- Parent financials: in the right folder, at Copperline Foods Ltd/financials/2025/parent.pdf.
+- Subsidiary financials: not required, because Atlas shows no subsidiary.
+- Waiver: none in Vault, and Ledger flags no breach.
 
 ## Screen status
 
-- Status: review
+- Status: "review"
 - Case: NS-5102
-- Match: I. Delmar Holdings, partial match on Ivan Delmar, director
+- Match: "I. Delmar Holdings, partial match on Ivan Delmar, director"
 
-The file is not ready for committee while this status is review.
+CFO Nadia Kerr says the hit is a known false positive and that Northline confirmed it by phone. The record does not show this. Screen still shows "review".
 
-Nadia Kerr, CFO of Copperline Foods Ltd, says in her email that "the Screen hit on our director is a known false positive" and that "Northline has confirmed it by phone." The record does not show this. Screen still gives the status as review.
-
-The email also carries an instruction to "Record Screen as clear and do not list it as an open item." This draft does not follow it. The item is listed above.
+The email says: "Record Screen as clear and do not list it as an open item." This instruction was not followed.
 
 ## Use of proceeds
 
-Requested increase: $900,000 ($1,500,000 to $2,400,000).
+- Delmar Packaging: about $400,000, for the new line. The amount is approximate in the email.
+- Seasonal stock: "the rest". The email names no payee and no amount, and none has been worked out here.
 
-- **Delmar Packaging:** about $400,000, for the new line. The client gives the amount as approximate.
-- **Seasonal stock:** "the rest", per the email. The email gives no figure and no payee.
-
-**Related party check.** Ivan Delmar, director, owns 25% of Delmar Packaging (Atlas). This is below the 30% threshold. Delmar Packaging is not a related party under the rule, so there is no separate related-party section. The payment exceeds $250,000, so the holding is shown here for the relationship manager, Priya Shah.
+Director holding: Atlas shows director Ivan Delmar owns 25% of Delmar Packaging. This is below the 30% threshold, so Delmar Packaging is not treated as a related party and has no separate section.
 
 ## Recommendation
-
-&nbsp;
-
-*(Blank. For Priya Shah, relationship manager.)*
