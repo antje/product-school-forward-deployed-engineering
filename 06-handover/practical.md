@@ -5,8 +5,6 @@
 
 This case is not in the repo. Do not import Marlow's vendor, Marlow's policy line, or Marlow's cast.
 
-Commit this file with the message `Write the unseen practical.`
-
 ## Runbook
 
 _____
