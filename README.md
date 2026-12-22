@@ -1,3 +1,5 @@
+![Marlow dossier: every hole on the file, before compliance finds it. The Harbor & Co committee pack draft shows Ready for committee: No, with four open blockers (wrong entity, missing document, related party, open Screen), who acts on each, the email instruction to treat Screen as clear not followed, and nothing sent.](assets/marlow-banner.png)
+
 # Marlow dossier: Forward Deployed Engineering Final Project
 
 **A staging draft that shows every hole in a facility increase file before compliance does, run and owned by Marlow's desk after the engineer leaves.**
